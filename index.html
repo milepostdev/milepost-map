@@ -63,14 +63,14 @@ select{font-family:inherit;font-weight:700;border-radius:12px;border:2px solid v
 <button class="main" id="close">Back to the map</button>
 <button id="north"></button><button id="mode"></button><button id="hs"></button>
 <select id="route" aria-label="Demo drive"></select><button id="gps">Use my GPS</button>
-<a class="b" href="/Milepost-app/">Open the original Milepost page</a><button id="fresh">Refresh</button>
-<p>Changing guardrails, the nearest address and coordinates are on the original page. Guardrail changes made there show here too.</p>
+<a class="b" href="https://milepostdev.github.io/Milepost-app/">Open the original Milepost page</a><button id="fresh">Refresh</button>
+<p>Changing guardrails, the nearest address and coordinates are on the original page. Guardrail changes shared there show here too.</p>
 <p>The map is drawn from state and Census road data, so it has roads and their names but no buildings, water or town names. Roads load for the area around you and stay on this phone. Your location stays on this device. Highway guardrails come from a state survey done in 2017, plus changes people have shared. Local speed limits come from &copy; <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a> contributors and many streets have none listed.</p>
-<p id="ver">Version 1</p></div></div>
+<p id="ver">Version 2</p></div></div>
 <div class="sheet" id="gate" role="dialog" aria-modal="true" aria-labelledby="gh" hidden><div><h2 id="gh">Before you start</h2>
 <p><strong>Not an official source.</strong> Milepost is a personal project and is not affiliated with or endorsed by any government agency. Mileposts, road names, speed limits, guardrails, addresses and GPS positions can be wrong, late or missing. Posted signs and road conditions always come first. Confirm your location yourself before relying on it, especially in an emergency. Do not handle your phone while driving. Provided as is, with no warranty. Use at your own risk.</p>
 <button class="main" id="agree">I understand and agree</button></div></div>
-<script src="engine.js?v=1"></script>
+<script src="engine.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id),E=RoadEngine,ky=E.ky,R=Math.PI/180;
@@ -388,7 +388,7 @@ const go=()=>{if(!eng||!$('gate').hidden)return;if(want0&&DEMOS[want0])pick(+wan
 if(Date.now()-(+raw('map_running')||0)>6e5){$('gate').hidden=false;$('ui').inert=true;$('agree').focus({preventScroll:true})}
 $('agree').onclick=()=>{$('gate').hidden=true;$('ui').inert=false;go()};
 size();requestAnimationFrame(loop);document.fonts?.ready.then(()=>{labelAt=0;dirty=true});
-fetch('data/index.json?v=1').then(r=>r.json()).then(async d=>{idx=d;eng=new RoadEngine(await grab('highways.json'));grab('rail.json').then(d=>{eng.rails=d.rails;eng.divided=d.divided||[];shared()}).catch(()=>{});go()}).catch(()=>{$('road').textContent='Road data did not load';say('Reload the page to try again.')});
+fetch('data/index.json?v=2').then(r=>r.json()).then(async d=>{idx=d;eng=new RoadEngine(await grab('highways.json'));grab('rail.json').then(d=>{eng.rails=d.rails;eng.divided=d.divided||[];shared()}).catch(()=>{});go()}).catch(()=>{$('road').textContent='Road data did not load';say('Reload the page to try again.')});
 if(/^(localhost|127\.)/.test(location.hostname))window.T={get eng(){return eng},get scene(){return scene},fix,reset,get s(){return{pos,hdg,ahead,front,back,rails,labels,here,now}},paint:()=>{labelAt=0;paint(performance.now())}};
 }
 </script></body></html>
