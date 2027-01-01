@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Milepost Map">
 <title>Milepost Map</title><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Overpass:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ground:#0c1311;--local:#3d4c47;--hwy:#8b9b94;--case:#0c1311;--name:#b9c6c0;--ink:#fff;--paper:#000;--dim:#b4c0bb;--sign:#00563f;--me:#16b487;--rail:#5fb0ff;--line:#4c5a55;--btn:#141b19;--plate:#d3d3ce}
 :root[data-mode=day]{color-scheme:light;--ground:#eef1ec;--local:#bcc6c0;--hwy:#7e8c86;--case:#fff;--name:#3a4642;--ink:#000;--paper:#fff;--dim:#37423e;--sign:#006b4f;--me:#007a5a;--rail:#1d5fb4;--line:#6d7a75;--btn:#fff;--plate:#fff}
@@ -37,21 +37,21 @@ button.main{background:var(--sign);border-color:var(--sign);color:#fff}
 :focus-visible{outline:3px solid #e0b52e;outline-offset:2px}
 .sign{color:#fff;background:var(--sign);border-radius:14px;padding:14px 18px 10px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;display:flex;align-items:end;justify-content:space-between;gap:16px}
 #road{font-size:clamp(36px,11vw,60px);line-height:1;font-weight:900;overflow-wrap:anywhere}#road.long{font-size:clamp(24px,7vw,40px)}
-#dir{font-size:17px;padding-top:4px}#way{font-size:20px;font-weight:900}
-#mp{flex:none;text-align:right;font-size:clamp(30px,9vw,48px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}#mp small{display:block;font-size:15px;font-weight:700}#mp:empty{display:none}
+#dir{font-size:17px;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cty i{font-style:normal}#cty.brief i{display:none}#dir.two #cty{display:block;width:max-content;line-height:1.2}#dir.two #cty s{display:none}#cty s{text-decoration:none}#way{font-size:20px;font-weight:900}
+#mp{flex:none;align-self:stretch;position:relative;margin-block:-4px 0;text-align:right}#mp svg{position:absolute;right:0;bottom:0;display:block;overflow:visible;fill:#fff;font-family:"Barlow Condensed","HelveticaNeue-CondensedBlack","HelveticaNeue-CondensedBold","Arial Narrow",Arial,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}#mp small{display:block;font-size:15px;line-height:1;font-weight:700}#mp:empty{display:none}
 #passed{background:var(--paper);border-radius:10px;padding:8px 14px 5px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:12px}#passed span:last-child{flex:none;color:var(--dim)}
 .sheet{position:fixed;inset:0;z-index:9;background:var(--paper);overflow-y:auto;padding:max(24px,env(safe-area-inset-top,0px)) max(5vw,20px) max(24px,env(safe-area-inset-bottom,0px));-webkit-user-select:text;user-select:text}
 .sheet>div{max-width:60ch;margin:auto;display:grid;gap:16px}.sheet h2{font-size:32px;font-weight:900;line-height:1.1}.sheet p{font-size:17px;line-height:1.5}.sheet button,.sheet a.b,select{min-height:58px;font-size:19px;width:100%}
 select{font-family:inherit;font-weight:700;border-radius:12px;border:2px solid var(--line);background:var(--btn);color:var(--ink);padding:6px 14px}
 @media(orientation:landscape) and (max-height:600px){
 #top,#low>#passed{width:44vw}#mid{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));gap:10px}
-#street{font-size:clamp(28px,5vw,46px)}#street.long{font-size:clamp(20px,3.4vw,30px)}#dist{font-size:clamp(20px,3.4vw,30px)}#road{font-size:clamp(28px,5vw,46px)}#road.long{font-size:clamp(20px,3.2vw,28px)}#mp{font-size:clamp(24px,4vw,36px)}#rail{font-size:17px}#passed{font-size:17px}}
+#street{font-size:clamp(28px,5vw,46px)}#street.long{font-size:clamp(20px,3.4vw,30px)}#dist{font-size:clamp(20px,3.4vw,30px)}#road{font-size:clamp(28px,5vw,46px)}#road.long{font-size:clamp(20px,3.2vw,28px)}#rail{font-size:17px}#passed{font-size:17px}}
 @media(min-width:760px) and (min-height:601px){#top,#low>#passed{max-width:640px;width:100%;margin-inline:auto}}
 #road,#street{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 </style></head><body>
 <canvas id="map" role="img" aria-label="Map of the roads around you"></canvas>
 <div id="ui">
-<div id="top"><section class="sign"><div><h1 id="road">Loading roads</h1><p id="dir"><b id="way"></b><span id="cty"></span></p></div><p id="mp"></p></section>
+<div id="top"><section class="sign"><div style="flex:1 1 0"><h1 id="road">Loading roads</h1><p id="dir"><b id="way"></b><span id="cty"></span></p></div><p id="mp"></p></section>
 <section id="next"><p id="nlab">Next crossroad</p><div id="row"><h2 id="street">&hellip;</h2><p id="dist"></p></div></section>
 <section id="rail" aria-label="Next guardrail" hidden><span id="rt"></span><span id="rd"></span></section><p id="msg" role="status" hidden></p></div>
 <div id="low"><div id="mid"><div><div class="limit">SPEED<br>LIMIT<b id="lim">--</b></div><p id="limr"></p><p id="spd"><span id="mph">0</span>mph</p></div>
@@ -66,11 +66,11 @@ select{font-family:inherit;font-weight:700;border-radius:12px;border:2px solid v
 <a class="b" href="https://milepostdev.github.io/Milepost-app/">Open the original Milepost page</a><button id="fresh">Refresh</button>
 <p>Changing guardrails, the nearest address and coordinates are on the original page. Guardrail changes shared there show here too.</p>
 <p>The map is drawn from state and Census road data, so it has roads and their names but no buildings, water or town names. Roads load for the area around you and stay on this phone. Your location stays on this device. Highway guardrails come from a state survey done in 2017, plus changes people have shared. Local speed limits come from &copy; <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a> contributors and many streets have none listed.</p>
-<p id="ver">Version 3</p></div></div>
+<p id="ver">Version 4</p></div></div>
 <div class="sheet" id="gate" role="dialog" aria-modal="true" aria-labelledby="gh" hidden><div><h2 id="gh">Before you start</h2>
 <p><strong>Not an official source.</strong> Milepost is a personal project and is not affiliated with or endorsed by any government agency. Mileposts, road names, speed limits, guardrails, addresses and GPS positions can be wrong, late or missing. Posted signs and road conditions always come first. Confirm your location yourself before relying on it, especially in an emergency. Do not handle your phone while driving. Provided as is, with no warranty. Use at your own risk.</p>
 <button class="main" id="agree">I understand and agree</button></div></div>
-<script src="engine.js?v=3"></script>
+<script src="engine.js?v=4"></script>
 <script>
 {
 const $=id=>document.getElementById(id),E=RoadEngine,ky=E.ky,R=Math.PI/180;
@@ -85,14 +85,42 @@ function show(f){
   $('spd').className=over>=10?'high':over>=3?'over':'';$('mph').textContent=Math.round(mph);
   $('lim').textContent=f?.limit??nl?.v??'--';$('limr').textContent=f?.limitRoad||nl?.road||'';
   const road=f?f.road+(f.aka?' / '+f.aka:''):'Finding your road';$('road').textContent=road;$('road').className=road.length>11?'long':'';
-  const way=f?f.heading:eng.word;$('way').textContent=way;$('cty').textContent=f?(way?', ':'')+f.county+' County':'';
-  $('mp').innerHTML=f?.milepost!=null?'<small>Mile</small>'+(Math.floor(f.milepost*100+1e-6)/100).toFixed(2):'';
+  const way=f?f.heading:eng.word;$('way').textContent=way;const cn=(way?', ':'')+(f?.county||'');if(ctyNow!==cn){ctyNow=cn;$('cty').innerHTML=f?(way?'<s>, </s>':'')+f.county+'<i> County</i>':''}
+  mile(f?.milepost!=null?(Math.floor(f.milepost*100+1e-6)/100).toFixed(2):'');
   const n=f?.ahead[0];$('nlab').textContent=n&&!f.direction?'Nearest crossroad':'Next crossroad';
   $('street').textContent=n?n.name:f?.direction?'None ahead':'\u2026';$('street').className=(n?.name.length||0)>10?'long':'';$('dist').textContent=n?E.distance(n.miles):'';
   marks2(f);
   $('passed').hidden=!back;if(back){$('pn').textContent='Last passed: '+back.name;$('pd').textContent=E.distance(Math.abs(back.at-eng.m))+' back'}
   guard(f);
 }
+// The mile number fills the sign from under the word Mile to the bottom edge. It gets smaller only when a long road name needs the width.
+const MF='"Barlow Condensed","HelveticaNeue-CondensedBlack","HelveticaNeue-CondensedBold","Arial Narrow",Arial,sans-serif',ruler=document.createElement('canvas').getContext('2d');
+let mileKey='',ctyNow=null;
+function mile(t){
+  const mp=$('mp'),key=[t.replace(/\d/g,'8'),$('road').textContent,$('dir').textContent,innerWidth,innerHeight].join('|');
+  if(!t){mp.textContent='';mileKey='';return}
+  if(key===mileKey){mp.querySelector('text').textContent=t;return}
+  mileKey=key;mp.innerHTML='<small>Mile</small><svg aria-hidden="true"><text font-size="100"></text></svg>';const g=mp.querySelector('svg'),x=g.firstChild,road=$('road'),dir=$('dir'),cty=$('cty');
+  x.textContent=t.replace(/\d/g,'8');const w=x.getComputedTextLength()/100;ruler.font='800 100px '+MF;const cap=ruler.measureText('8').actualBoundingBoxAscent/100;
+  const span=document.createRange();span.selectNodeContents(dir);const dirW=()=>Math.max(...[...span.getClientRects()].map(q=>q.right))-dir.getBoundingClientRect().left;
+  const fs=parseFloat(getComputedStyle(road).fontSize),high=()=>mp.clientHeight-20,wide=f=>{mp.style.width=Math.ceil(w*f)+'px'};
+  ruler.font='900 '+fs+'px Overpass,"Helvetica Neue",Arial,sans-serif';const word=Math.max(...road.textContent.split(' ').map(q=>ruler.measureText(q).width));
+  const lines=()=>road.scrollHeight>road.clientHeight+fs*.5?9:Math.round(road.clientHeight/fs);
+  const TALL=1.45,snug=()=>lines()<=base&&word<=road.clientWidth+1&&dirW()<=dir.getBoundingClientRect().width-.5;let f,base;
+  // One line for direction and county if it fits, without the word County if need be. Otherwise the county gets its own line and the sign grows.
+  for(const [brief,two] of [[0,0],[1,0],[0,1],[1,1]]){
+    cty.classList.toggle('brief',!!brief);dir.classList.toggle('two',!!two);wide(20);base=lines();f=high()/cap;const low=f/TALL;wide(f);
+    while(!snug()&&f>low){f-=1;wide(f)}
+    if(snug()||brief&&base>1)break;                                    // a two-line road name already makes the sign tall
+  }
+  while(!snug()&&f>28){f-=1;wide(f)}
+  const h=high(),k=Math.min(TALL,h/(cap*f));
+  g.setAttribute('width',Math.ceil(w*f));g.setAttribute('height',Math.ceil(cap*f*k));x.setAttribute('font-size',f);x.setAttribute('text-anchor','end');x.setAttribute('transform',`translate(${Math.ceil(w*f)} ${cap*f*k}) scale(1 ${k})`);
+  x.textContent=t;
+}
+const refit=()=>{mileKey='';if(now)show(now)};
+document.fonts?.addEventListener?.('loadingdone',refit);document.fonts?.ready.then(refit);
+Promise.all(['800 40px "Barlow Condensed"','900 40px Overpass','700 20px Overpass','500 17px Overpass'].map(q=>document.fonts?.load(q,'Ab08.'))).then(refit,()=>{});addEventListener('resize',refit);
 // Where the next and last crossroads sit along the road being driven.
 let front=null,back=null;
 function marks2(f){
@@ -388,7 +416,7 @@ const go=()=>{if(!eng||!$('gate').hidden)return;if(want0&&DEMOS[want0])pick(+wan
 if(Date.now()-(+raw('map_running')||0)>6e5){$('gate').hidden=false;$('ui').inert=true;$('agree').focus({preventScroll:true})}
 $('agree').onclick=()=>{$('gate').hidden=true;$('ui').inert=false;go()};
 size();requestAnimationFrame(loop);document.fonts?.ready.then(()=>{labelAt=0;dirty=true});
-fetch('data/index.json?v=3').then(r=>r.json()).then(async d=>{idx=d;eng=new RoadEngine(await grab('highways.json'));grab('rail.json').then(d=>{eng.rails=d.rails;eng.divided=d.divided||[];shared()}).catch(()=>{});go()}).catch(()=>{$('road').textContent='Road data did not load';say('Reload the page to try again.')});
+fetch('data/index.json?v=4').then(r=>r.json()).then(async d=>{idx=d;eng=new RoadEngine(await grab('highways.json'));grab('rail.json').then(d=>{eng.rails=d.rails;eng.divided=d.divided||[];shared()}).catch(()=>{});go()}).catch(()=>{$('road').textContent='Road data did not load';say('Reload the page to try again.')});
 if(/^(localhost|127\.)/.test(location.hostname))window.T={get eng(){return eng},get scene(){return scene},fix,reset,get s(){return{pos,hdg,ahead,front,back,rails,labels,here,now}},paint:()=>{labelAt=0;paint(performance.now())}};
 }
 </script></body></html>
