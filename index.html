@@ -4,8 +4,8 @@
 <title>Milepost Map</title><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Overpass:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ground:#0c1311;--local:#3d4c47;--hwy:#8b9b94;--case:#0c1311;--name:#b9c6c0;--ink:#fff;--paper:#000;--dim:#b4c0bb;--sign:#00563f;--me:#16b487;--rail:#5fb0ff;--line:#4c5a55;--btn:#141b19;--plate:#d3d3ce}
-:root[data-mode=day]{color-scheme:light;--ground:#eef1ec;--local:#bcc6c0;--hwy:#7e8c86;--case:#fff;--name:#3a4642;--ink:#000;--paper:#fff;--dim:#37423e;--sign:#006b4f;--me:#007a5a;--rail:#1d5fb4;--line:#6d7a75;--btn:#fff;--plate:#fff}
+:root{color-scheme:dark;--ground:#0c1311;--local:#3d4c47;--hwy:#8b9b94;--case:#0c1311;--name:#b9c6c0;--ink:#fff;--paper:#000;--dim:#b4c0bb;--sign:#00563f;--me:#16b487;--rail:#5fb0ff;--line:#4c5a55;--btn:#141b19;--plate:#d3d3ce;--city:#c9a6ff;--xing:#ffd23f}
+:root[data-mode=day]{color-scheme:light;--ground:#eef1ec;--local:#bcc6c0;--hwy:#7e8c86;--case:#fff;--name:#3a4642;--ink:#000;--paper:#fff;--dim:#37423e;--sign:#006b4f;--me:#007a5a;--rail:#1d5fb4;--line:#6d7a75;--btn:#fff;--plate:#fff;--city:#6b2fa8;--xing:#ffd23f}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--ground);color:var(--ink);font:500 17px/1.3 Overpass,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
@@ -40,14 +40,17 @@ button.main{background:var(--sign);border-color:var(--sign);color:#fff}
 #dir{font-size:17px;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cty i{font-style:normal}#cty.brief i{display:none}#dir.two #cty{display:block;width:max-content;line-height:1.2}#dir.two #cty s{display:none}#cty s{text-decoration:none}#way{font-size:20px;font-weight:900}
 #mp{flex:none;align-self:stretch;position:relative;margin-block:-4px 0;text-align:right}#mp svg{position:absolute;right:0;bottom:0;display:block;overflow:visible;fill:#fff;font-family:"Barlow Condensed","HelveticaNeue-CondensedBlack","HelveticaNeue-CondensedBold","Arial Narrow",Arial,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}#mp small{display:block;font-size:15px;line-height:1;font-weight:700}#mp:empty{display:none}
 #passed{background:var(--paper);border-radius:10px;padding:8px 14px 5px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;gap:12px}#passed span:last-child{flex:none;color:var(--dim)}
+#ui #near{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;min-height:50px;padding:7px 14px 5px;border-width:0;background:var(--paper);font-size:18px;line-height:1.25;width:100%}#near span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#near span:nth-child(even){color:var(--dim);font-variant-numeric:tabular-nums}#near span:empty{display:none}
+#list{display:grid;gap:14px}#list section{border-top:2px solid var(--line);padding-top:14px;display:grid;gap:6px}#list h3{margin:0;font-size:22px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}#list .b{margin-top:4px}#list a.main{background:var(--sign);border-color:var(--sign);color:#fff}
 .sheet{position:fixed;inset:0;z-index:9;background:var(--paper);overflow-y:auto;padding:max(24px,env(safe-area-inset-top,0px)) max(5vw,20px) max(24px,env(safe-area-inset-bottom,0px));-webkit-user-select:text;user-select:text}
 .sheet>div{max-width:60ch;margin:auto;display:grid;gap:16px}.sheet h2{font-size:32px;font-weight:900;line-height:1.1}.sheet p{font-size:17px;line-height:1.5}.sheet button,.sheet a.b,select{min-height:58px;font-size:19px;width:100%}
 select{font-family:inherit;font-weight:700;border-radius:12px;border:2px solid var(--line);background:var(--btn);color:var(--ink);padding:6px 14px}
 @media(orientation:landscape) and (max-height:600px){
-#top,#low>#passed{width:44vw}#mid{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));gap:10px}
+#top,#low>#passed{width:44vw}#ui #near{width:44vw;font-size:16px;min-height:38px;grid-template-columns:1fr auto auto;align-items:center}#near:has(#n3:not(:empty)) #n2{display:none}#n3{color:var(--dim)}#mid{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));gap:10px}
 #street{font-size:clamp(28px,5vw,46px)}#street.long{font-size:clamp(20px,3.4vw,30px)}#dist{font-size:clamp(20px,3.4vw,30px)}#road{font-size:clamp(28px,5vw,46px)}#road.long{font-size:clamp(20px,3.2vw,28px)}#rail{font-size:17px}#passed{font-size:17px}}
-@media(min-width:760px) and (min-height:601px){#top,#low>#passed{max-width:640px;width:100%;margin-inline:auto}}
+@media(min-width:760px) and (min-height:601px){#top,#low>#passed,#ui #near{max-width:640px;width:100%;margin-inline:auto}}
 #road,#street{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-height:700px){#ui:has(#msg:not([hidden])) #passed{display:none}}
 </style></head><body>
 <canvas id="map" role="img" aria-label="Map of the roads around you"></canvas>
 <div id="ui">
@@ -56,21 +59,24 @@ select{font-family:inherit;font-weight:700;border-radius:12px;border:2px solid v
 <section id="rail" aria-label="Next guardrail" hidden><span id="rt"></span><span id="rd"></span></section><p id="msg" role="status" hidden></p></div>
 <div id="low"><div id="mid"><div><div class="limit">SPEED<br>LIMIT<b id="lim">--</b></div><p id="limr"></p><p id="spd"><span id="mph">0</span>mph</p></div>
 <div id="btns"><button id="center" class="main" hidden>Back to me</button><button id="in" class="sq" aria-label="Zoom in">+</button><button id="out" class="sq" aria-label="Zoom out">&minus;</button><button id="menu">Menu</button></div></div>
+<button id="near" aria-label="What is around you" hidden><span id="n1"></span><span id="n2"></span><span id="n3"></span><span id="n4"></span></button>
 <p id="passed" hidden><span id="pn"></span><span id="pd"></span></p></div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden><div>
 <h2 id="st">Milepost Map</h2>
 <button class="main" id="close">Back to the map</button>
-<button id="north"></button><button id="mode"></button><button id="hs"></button>
+<button id="north"></button><button id="mode"></button><button id="hs"></button><button id="marks"></button><button id="nav"></button>
 <select id="route" aria-label="Demo drive"></select><button id="gps">Use my GPS</button>
 <a class="b" href="https://milepostdev.github.io/Milepost-app/">Open the original Milepost page</a><button id="fresh">Refresh</button>
 <p>Changing guardrails, the nearest address and coordinates are on the original page. Guardrail changes shared there show here too.</p>
-<p>The map is drawn from state and Census road data, so it has roads and their names but no buildings, water or town names. Roads load for the area around you and stay on this phone. Your location stays on this device. Highway guardrails come from a state survey done in 2017, plus changes people have shared. Local speed limits come from &copy; <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a> contributors and many streets have none listed.</p>
-<p id="ver">Version 4</p></div></div>
+<p>The map is drawn from state and Census road data, so it has roads, towns and their names but no buildings or water. Zoom out to see the whole state. Tap a mile number to open directions to it. Roads load for the area around you and stay on this phone. Your location stays on this device. Highway guardrails come from a state survey done in 2017, plus changes people have shared. Local speed limits come from &copy; <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a> contributors and many streets have none listed. Exit numbers are also from OpenStreetMap.</p>
+<p>Railroad crossings and their emergency phone numbers come from the Federal Railroad Administration. Bridges come from the National Bridge Inventory, city limits from the US Census, and rest areas and chain stations from the Colorado Department of Transportation. City limits can change before these lists do.</p>
+<p id="ver">Version 5</p></div></div>
+<div class="sheet" id="info" role="dialog" aria-modal="true" aria-labelledby="it" hidden><div><h2 id="it"></h2><button class="main" id="iclose">Back to the map</button><div id="list"></div><p id="isrc"></p></div></div>
 <div class="sheet" id="gate" role="dialog" aria-modal="true" aria-labelledby="gh" hidden><div><h2 id="gh">Before you start</h2>
-<p><strong>Not an official source.</strong> Milepost is a personal project and is not affiliated with or endorsed by any government agency. Mileposts, road names, speed limits, guardrails, addresses and GPS positions can be wrong, late or missing. Posted signs and road conditions always come first. Confirm your location yourself before relying on it, especially in an emergency. Do not handle your phone while driving. Provided as is, with no warranty. Use at your own risk.</p>
+<p><strong>Not an official source.</strong> Milepost is a personal project and is not affiliated with or endorsed by any government agency. Mileposts, road names, speed limits, guardrails, city limits, railroad crossings, phone numbers, addresses and GPS positions can be wrong, late or missing. Posted signs and road conditions always come first. Confirm your location yourself before relying on it, especially in an emergency. Do not handle your phone while driving. Provided as is, with no warranty. Use at your own risk.</p>
 <button class="main" id="agree">I understand and agree</button></div></div>
-<script src="engine.js?v=4"></script>
+<script src="engine.js?v=5"></script>
 <script>
 {
 const $=id=>document.getElementById(id),E=RoadEngine,ky=E.ky,R=Math.PI/180;
@@ -91,7 +97,7 @@ function show(f){
   $('street').textContent=n?n.name:f?.direction?'None ahead':'\u2026';$('street').className=(n?.name.length||0)>10?'long':'';$('dist').textContent=n?E.distance(n.miles):'';
   marks2(f);
   $('passed').hidden=!back;if(back){$('pn').textContent='Last passed: '+back.name;$('pd').textContent=E.distance(Math.abs(back.at-eng.m))+' back'}
-  guard(f);
+  guard(f);nearby(f);
 }
 // The mile number fills the sign from under the word Mile to the bottom edge. It gets smaller only when a long road name needs the width.
 const MF='"Barlow Condensed","HelveticaNeue-CondensedBlack","HelveticaNeue-CondensedBold","Arial Narrow",Arial,sans-serif',ruler=document.createElement('canvas').getContext('2d');
@@ -160,8 +166,8 @@ setInterval(shared,3e5);addEventListener('online',shared);
 // ---- Map ----
 const cv=$('map'),cx=cv.getContext('2d');
 let W=0,H=0,D=1,view={x0:0,x1:1,y0:0,y1:1},dirty=true,col={};
-let pos=null,hdg=0,ahead=.4,want=.4,zoomK=clamp(+raw('mapZoom')||1,.25,6),pan=null,panAt=0,north=raw('mapNorth')==='1';
-const colors=()=>{const s=getComputedStyle(document.documentElement);for(const k of['ground','local','hwy','case','name','ink','paper','dim','sign','me','rail'])col[k]=s.getPropertyValue('--'+k).trim();dirty=true};
+let pos=null,hdg=0,ahead=.4,want=.4,zoomK=clamp(+raw('mapZoom')||1,.25,6),seen=[],pan=null,panAt=0,north=raw('mapNorth')==='1';
+const colors=()=>{const s=getComputedStyle(document.documentElement);for(const k of['ground','local','hwy','case','name','ink','paper','dim','sign','me','rail','city','xing','line'])col[k]=s.getPropertyValue('--'+k).trim();dirty=true};
 function size(){
   D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;frameBox();dirty=true;scene=null;
 }
@@ -184,36 +190,46 @@ function boxOf(i){
   if(boxes[i])return boxes[i];let a=999,b=99,c=-999,d=-99;for(const p of eng.lines[i].p){if(p[0]<a)a=p[0];if(p[0]>c)c=p[0];if(p[1]<b)b=p[1];if(p[1]>d)d=p[1]}
   return boxes[i]=[a,b,c,d];
 }
+// Miles from you to the top of the map. Close in it follows your speed. Zoomed far out it holds still, up to the whole state.
+const farthest=()=>(view.y1-view.y0)*.70/.4/Math.min((view.x1-view.x0)/400,(view.y1-view.y0)/300),wide=()=>zoomK>60?clamp(Math.log(zoomK/60)/Math.log(farthest()/60),0,1):0;
+const facing=()=>north||zoomK>60?0:hdg;                                 // far out, north is up and the view slides to the middle of the state
+const span=()=>{const g=clamp(Math.log(zoomK/6)/Math.log(4),0,1);return ahead**(1-g)*.4**g*zoomK},scale=()=>(view.y1-view.y0)*.70/span();
 // The roads around the middle of the screen, kept as ready-made shapes and rebuilt only after moving or zooming far enough.
 let scene=null,labels=[],labelAt=0;
-function build(la,lo,rad){
-  const kx=E.kx(la),far=rad*1.7,dx=far/kx,dy=far/ky,hw=new Path2D(),lc=new Path2D(),list=[],local=rad<7;
+function build(la,lo,rad,S){
+  const kx=E.kx(la),far=rad*1.7,dx=far/kx,dy=far/ky,hw=new Path2D(),lc=new Path2D(),ct=new Path2D(),list=[],local=rad<7,skip=S<60?1.5/S:0;
   for(let i=0;i<eng.lines.length;i++){
     const l=eng.lines[i],h=l.k==='h';if(!h&&!local)continue;
     const b=boxOf(i);if(b[0]>lo+dx||b[2]<lo-dx||b[1]>la+dy||b[3]<la-dy)continue;
-    const P=h?hw:lc;let pen=false;
+    const P=h?hw:lc;let pen=false,sx=0,sy=0;
     for(let j=1;j<l.p.length;j++){
       const u=l.p[j-1],v=l.p[j];
       if(Math.min(u[0],v[0])>lo+dx||Math.max(u[0],v[0])<lo-dx||Math.min(u[1],v[1])>la+dy||Math.max(u[1],v[1])<la-dy){pen=false;continue}
-      if(!pen)P.moveTo((u[0]-lo)*kx,(u[1]-la)*ky);P.lineTo((v[0]-lo)*kx,(v[1]-la)*ky);pen=true;
+      if(!pen)P.moveTo(sx=(u[0]-lo)*kx,sy=(u[1]-la)*ky);const X=(v[0]-lo)*kx,Y=(v[1]-la)*ky;
+      if(skip&&pen&&j<l.p.length-1&&Math.abs(X-sx)+Math.abs(Y-sy)<skip)continue;P.lineTo(sx=X,sy=Y);pen=true;
     }
     list.push(i);
   }
-  return{la,lo,kx,rad,hw,lc,list,n:eng.lines.length};
+  if(towns&&extras&&S>4)for(const t of towns){
+    if(t.x0>lo+dx||t.x1<lo-dx||t.y0>la+dy||t.y1<la-dy)continue;
+    for(const g of t.r){let px=1e9,py=1e9;for(let i=0;i<g.length;i+=2){const X=(g[i]-lo)*kx,Y=(g[i+1]-la)*ky;if(i&&i<g.length-2&&Math.abs(X-px)+Math.abs(Y-py)<2/S)continue;i?ct.lineTo(X,Y):ct.moveTo(X,Y);px=X;py=Y}}
+  }
+  return{la,lo,kx,rad,hw,lc,ct,list,n:eng.lines.length};
 }
 const first=n=>n.split(' / ')[0];
 function paint(t){
-  const S=(view.y1-view.y0)*.70/(ahead*zoomK),cxp=(view.x0+view.x1)/2,cyp=view.y0+(view.y1-view.y0)*.74,rad=Math.hypot(W,H)/S*.75;
-  const h=north?0:hdg,c=Math.cos(h*R),s=Math.sin(h*R);
+  const S=scale(),cxp=(view.x0+view.x1)/2,cyp=view.y0+(view.y1-view.y0)*(.74-.24*clamp(Math.log(zoomK/24)/Math.log(2.5),0,1)),far=wide(),rad=Math.hypot(W,H)/S*.75;
+  const h=facing(),c=Math.cos(h*R),s=Math.sin(h*R);
   // Middle of the view: you, plus any drag.
-  const kx=E.kx(pos.la),vla=pos.la+(pan?pan.y:0)/ky,vlo=pos.lo+(pan?pan.x:0)/kx;
-  if(!scene||scene.n!==eng.lines.length||rad>scene.rad*1.3||rad<scene.rad*.45||Math.hypot((vlo-scene.lo)*scene.kx,(vla-scene.la)*ky)>scene.rad*.6){scene=build(vla,vlo,rad);labelAt=0}
+  const kx=E.kx(pos.la),vla=pos.la+(pan?pan.y:0)/ky+far*(39-pos.la),vlo=pos.lo+(pan?pan.x:0)/kx+far*(-105.55-pos.lo);
+  if(!scene||scene.n!==eng.lines.length||rad>scene.rad*1.3||rad<scene.rad*.45||Math.hypot((vlo-scene.lo)*scene.kx,(vla-scene.la)*ky)>scene.rad*.6){scene=build(vla,vlo,rad,S);labelAt=0}
   const g=scene,Xc=(vlo-g.lo)*g.kx,Yc=(vla-g.la)*ky;
   const px=(lo,la)=>{const X=(lo-g.lo)*g.kx-Xc,Y=(la-g.la)*ky-Yc;return[cxp+(X*c-Y*s)*S,cyp-(X*s+Y*c)*S]};
   const flat=()=>cx.setTransform(D,0,0,D,0,0),world=()=>cx.setTransform(D*S*c,-D*S*s,-D*S*s,-D*S*c,D*(cxp-(Xc*c-Yc*s)*S),D*(cyp+(Xc*s+Yc*c)*S));
   flat();cx.fillStyle=col.ground;cx.fillRect(0,0,W,H);cx.lineJoin=cx.lineCap='round';
   world();const draw=(p,w,k)=>{cx.lineWidth=w/S;cx.strokeStyle=k;cx.stroke(p)};
-  draw(g.lc,S>700?7:S>250?5:S>110?3:1.6,col.local);draw(g.hw,S>110?12:8,col.case);draw(g.hw,S>110?8:5,col.hwy);
+  draw(g.lc,S>700?7:S>250?5:S>110?3:1.6,col.local);draw(g.hw,S>110?12:S>12?8:4,col.case);draw(g.hw,S>110?8:S>12?5:2.5,col.hwy);
+  if(extras&&S>4){cx.setLineDash([9/S,6/S]);draw(g.ct,S>60?3:2,col.city);cx.setLineDash([])}
   const cur=now&&eng.last>=0?eng.lines[eng.last]:null,poly=(pts,w,k)=>{cx.beginPath();pts.forEach((q,i)=>{const X=(q[0]-g.lo)*g.kx,Y=(q[1]-g.la)*ky;i?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.lineWidth=w/S;cx.strokeStyle=k;cx.stroke()};
   let F=null,B=null;
   if(cur){
@@ -223,9 +239,9 @@ function paint(t){
         let bd=.04,bm=null;for(let j=1;j<l.p.length;j++){const u=l.p[j-1],v=l.p[j],ax=(u[0]-q.lo)*g.kx,ay=(u[1]-q.la)*ky,ex=(v[0]-u[0])*g.kx,ey=(v[1]-u[1])*ky,L=ex*ex+ey*ey;if(!L)continue;const z=clamp(-(ax*ex+ay*ey)/L,0,1),d=Math.hypot(ax+z*ex,ay+z*ey);if(d<bd){bd=d;bm=u[2]+z*(v[2]-u[2])}}
         if(bm!=null){const pts=slice(l,bm-90/S,bm+90/S);poly(pts,13,col.case);poly(pts,8,k)}}
       return px(q.lo,q.la)};
-    B=cross(back,col.dim);F=cross(front,col.ink);
-    const reach=g.rad*1.7,pts=slice(cur,eng.m-reach,eng.m+reach);poly(pts,20,col.case);poly(pts,14,col.me);
-    if(now.isHighway)for(const [a,b,side] of rails){
+    if(S>=30){B=cross(back,col.dim);F=cross(front,col.ink)}
+    const reach=g.rad*1.7,pts=slice(cur,eng.m-reach,eng.m+reach);poly(pts,S>110?20:S>12?14:9,col.case);poly(pts,S>110?14:S>12?9:5,col.me);
+    if(now.isHighway&&S>40)for(const [a,b,side] of rails){
       if(Math.abs(a-eng.m)>reach)continue;const p=slice(cur,a,b),o=(side==='R'?1:-1)*(eng.sign>0?1:-1)*14/S;        // blue line on the side it stands on
       const q=p.map((v,i)=>{const u=p[Math.max(0,i-1)],w=p[Math.min(p.length-1,i+1)],ex=(w[0]-u[0])*g.kx,ey=(w[1]-u[1])*ky,L=Math.hypot(ex,ey)||1;return[v[0]+ey/L*o/g.kx,v[1]-ex/L*o/ky]});
       poly(q,6,col.rail);
@@ -235,8 +251,10 @@ function paint(t){
   const me=px(pos.lo,pos.la);
   if(t-labelAt>500){labelAt=t;pickLabels(px,S,me,F,B,cur,h)}
   cx.textAlign='center';cx.textBaseline='middle';
+  seen=[];
   for(const l of labels){
-    const [x,y]=px(l.lo,l.la);
+    let [x,y]=px(l.lo,l.la);
+    if(l.k){x+=l.ox;y+=l.oy;seen.push([x,y,l]);mark(l,x,y);continue}
     if(l.hw){cx.font='900 15px Overpass,Arial,sans-serif';pill(x,y,l.t,l.w,24,col.sign,'#fff');continue}
     let a=l.h-h-90;a=((a%180)+180)%180;if(a>90)a-=180;
     cx.save();cx.translate(x,y);cx.rotate(a*R);cx.font='700 15px Overpass,Arial,sans-serif';cx.lineWidth=5;cx.strokeStyle=col.ground;cx.strokeText(l.t,0,1);cx.fillStyle=col.name;cx.fillText(l.t,0,1);cx.restore();
@@ -250,6 +268,36 @@ function paint(t){
   if(north||Math.abs(turn(h,0))>8){const x=view.x1-34,y=view.y0+34;cx.save();cx.translate(x,y);cx.beginPath();cx.arc(0,0,22,0,7);cx.fillStyle=col.paper;cx.fill();cx.rotate(-h*R);cx.fillStyle=col.ink;cx.font='900 16px Overpass,Arial,sans-serif';cx.fillText('N',0,4);cx.beginPath();cx.moveTo(0,-19);cx.lineTo(6,-8);cx.lineTo(-6,-8);cx.fill();cx.restore()}
 }
 function pill(x,y,t,w,h,bg,ink){cx.beginPath();const r=6;cx.moveTo(x-w/2+r,y-h/2);cx.arcTo(x+w/2,y-h/2,x+w/2,y+h/2,r);cx.arcTo(x+w/2,y+h/2,x-w/2,y+h/2,r);cx.arcTo(x-w/2,y+h/2,x-w/2,y-h/2,r);cx.arcTo(x-w/2,y-h/2,x+w/2,y-h/2,r);cx.closePath();cx.fillStyle=bg;cx.fill();cx.fillStyle=ink;cx.fillText(t,x,y+1)}
+// Signs on the map that can be tapped: mile numbers, exits, crossings, bridges, rest areas, chain stations. Town names are only names.
+function signs(C,S,px,cur){
+  const add=(k,id,t,lo,la,r,w,o,ox=0,oy=0)=>{let [x,y]=px(lo,la);x+=ox;y+=oy;if(x<view.x0+w/2+2||x>view.x1-w/2-2||y<view.y0+14||y>view.y1-14)return;C.push({id:k+id,k,t,lo,la,r,w,h:0,x,y,o,ox,oy})};
+  // Mile numbers: every mile close in, every 5 farther out, then 10, 25 and 50 when there is no room for more.
+  const step=[1,5,10,25,50].find(n=>n*S>=44)||100;
+  for(const i of scene.list){
+    const l=eng.lines[i];if(l.k!=='h')continue;const a=l.p[0][2],z=l.p[l.p.length-1][2],r=(l===cur?1.5:l.n[0]==='I'?3:l.n[0]==='U'?4:5)+(S<9?0:.5);
+    for(let m=Math.ceil(a/step-1e-6)*step;m<=z;m+=step){if(!m&&S<44)continue;const q=at(l,m),t=String(m);add('m',i+':'+m,t,q.lo,q.la,r,16+t.length*9,[l.n,m])}
+  }
+  if(!P0||!extras)return;
+  cx.font='700 16px Overpass,Arial,sans-serif';
+  if(S<90)for(const t of towns)if(t.a*S*S>16){const w=cx.measureText(t.n).width+8,g=t.a>12?.5-Math.min(.4,t.a/400):1.45-Math.min(.9,t.a/13);[[0,0],[w/2+24,0],[-w/2-24,0],[w/2+10,-22],[w/2+10,22],[-w/2-10,-22],[-w/2-10,22]].forEach(([a,b],i)=>add('t',t.n,t.n,t.lo,t.la,g+i*.005,w,null,a,b))}
+  cx.font='900 14px Overpass,Arial,sans-serif';
+  if(S>5)for(const s of P0.s){const [lo,la,,mi,t,d,k]=s;if(k==='e'&&S<14)continue;const n=k==='e'?t:k==='r'?'Rest area':'Chain station';add(k,lo+t+d,n,lo,la,k==='e'?2.2:1,cx.measureText(n).width+16,s)}
+  if(S>40)for(const x of around('x',scene.la,scene.lo,Math.min(6,scene.rad)))add('x',x[2],S>420?x[2]:'',x[0],x[1],x[7]?3.2:1,S>420?cx.measureText(x[2]).width+36:24,x);
+  if(S>260)for(const b of around('b',scene.la,scene.lo,Math.min(3,scene.rad)))add('b',b[2]+b[0],b[2],b[0],b[1],3.4,cx.measureText(b[2]).width+16,b);
+}
+function mark(l,x,y){
+  const k=l.k;cx.textAlign='center';
+  if(k==='t'){cx.font='700 16px Overpass,Arial,sans-serif';cx.lineWidth=5;cx.strokeStyle=col.ground;cx.strokeText(l.t,x,y+1);cx.fillStyle=col.city;cx.fillText(l.t,x,y+1);return}
+  if(k==='x'){
+    cx.font='900 14px Overpass,Arial,sans-serif';if(l.t)pill(x,y,'',l.w,24,'#000','#fff');const c=l.t?x-l.w/2+13:x;
+    cx.beginPath();cx.arc(c,y,11,0,7);cx.fillStyle=col.xing;cx.fill();cx.lineWidth=2;cx.strokeStyle='#000';cx.stroke();cx.lineWidth=3;cx.beginPath();cx.moveTo(c-5.5,y-5.5);cx.lineTo(c+5.5,y+5.5);cx.moveTo(c+5.5,y-5.5);cx.lineTo(c-5.5,y+5.5);cx.stroke();
+    if(l.t){cx.fillStyle='#fff';cx.fillText(l.t,x+12,y+1)}return;
+  }
+  cx.font='900 '+(k==='m'?15:14)+'px Overpass,Arial,sans-serif';
+  if(k==='m'){pill(x,y,'',l.w+4,26,col.sign,'#fff');pill(x,y,l.t,l.w,22,col.paper,col.ink)}
+  else if(k==='b'){pill(x,y,'',l.w+3,25,col.line,'#fff');pill(x,y,l.t,l.w,22,col.ground,col.ink)}
+  else pill(x,y,l.t,l.w,24,k==='e'?col.sign:k==='r'?'#1d4f91':'#8a4b00','#fff');
+}
 // Name tag for a crossroad, to the right of the road unless there is no room.
 function tagBox(p,t,z){cx.font='900 '+z+'px Overpass,Arial,sans-serif';const w=cx.measureText(t).width+20,h=z+14,m=$('btns').getBoundingClientRect(),q=$('mid').firstElementChild.getBoundingClientRect(),R1=p[1]+h/2>m.top-4?Math.min(view.x1,m.left):view.x1,L0=p[1]+h/2>q.top-4&&q.right<W/2?q.right:view.x0;
   // right side if it fits, else left, else above the road
@@ -262,19 +310,21 @@ function pickLabels(px,S,me,F,B,cur,h){
   if(F)used.push(tagBox(F,first(front.name),23));if(B)used.push(tagBox(B,first(back.name),17));
   if(S<55){}                                                             // too far out for street names; highways only
   const step=2**Math.ceil(Math.log2(230/S));
+  signs(C,S,px,cur);
   for(const i of scene.list){
-    const l=eng.lines[i],hw=l.k==='h';if(!hw&&S<55||l===cur&&!hw)continue;
+    const l=eng.lines[i],hw=l.k==='h';if(S<1.6&&l.n[0]!=='I'||!hw&&S<55||l===cur&&!hw)continue;
     const a=l.p[0][2],z=l.p[l.p.length-1][2],t=first(l.n);if(!t)continue;
     cx.font=(hw?'900':'700')+' 15px Overpass,Arial,sans-serif';const w=cx.measureText(t).width+(hw?16:6);
     if((z-a)*S<w*.8)continue;
     const ms=[];if(z-a<step)ms.push((a+z)/2);else for(let k=Math.ceil(Math.max(a,hw&&l===cur?eng.m-scene.rad*2:a)/step);k*step<z&&ms.length<400;k++)ms.push(k*step);
     for(const m of ms){const q=at(l,m),[x,y]=px(q.lo,q.la);if(x<view.x0+w/2||x>view.x1-w/2||y<view.y0+14||y>view.y1-14)continue;const id=i+':'+m.toFixed(3);C.push({id,t,hw,w,lo:q.lo,la:q.la,h:q.h,x,y,r:(hw?0:10)+(old.has(id)?0:4)+(l===cur?6:0)-Math.min(3,(z-a))})}
   }
-  C.sort((a,b)=>a.r-b.r);
+  for(const q of C)if(q.k&&old.has(q.id))q.r-=1.5;
+  C.sort((a,b)=>a.r-b.r);let roads=0,marked=0;
   for(const q of C){
-    if(out.length>=24)break;const an=(q.h-h-90)*R,bw=q.hw?q.w:q.w*Math.abs(Math.cos(an))+18*Math.abs(Math.sin(an)),bh=q.hw?26:q.w*Math.abs(Math.sin(an))+18*Math.abs(Math.cos(an));
-    if(used.some(u=>Math.abs(u[0]-q.x)*2<u[2]+bw+6&&Math.abs(u[1]-q.y)*2<u[3]+bh+4)||out.some(o=>o.t===q.t&&Math.hypot(o.x-q.x,o.y-q.y)<170))continue;
-    used.push([q.x,q.y,bw,bh]);out.push(q);
+    if(q.k?marked>=60:roads>=24)continue;if(q.k==='t'&&out.some(o=>o.id===q.id))continue;const an=(q.h-h-90)*R,bw=q.k||q.hw?q.w:q.w*Math.abs(Math.cos(an))+18*Math.abs(Math.sin(an)),bh=q.k||q.hw?26:q.w*Math.abs(Math.sin(an))+18*Math.abs(Math.cos(an));
+    if(used.some(u=>Math.abs(u[0]-q.x)*2<u[2]+bw+6&&Math.abs(u[1]-q.y)*2<u[3]+bh+4)||!q.k&&out.some(o=>!o.k&&o.t===q.t&&Math.hypot(o.x-q.x,o.y-q.y)<170))continue;
+    used.push([q.x,q.y,bw,bh]);out.push(q);q.k?marked++:roads++;
   }
   labels=out;
 }
@@ -300,23 +350,101 @@ function loop(t){
 }
 
 // ---- Fingers: drag to look around, pinch to zoom ----
-const touch=new Map();let spread=0;
-const zoom=k=>{zoomK=clamp(zoomK*k,.25,6);put('mapZoom',zoomK.toFixed(3));dirty=true;labelAt=0};
-const recenter=()=>{pan=null;$('center').hidden=true;dirty=true};
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);touch.set(e.pointerId,[e.clientX,e.clientY]);spread=0};
+const touch=new Map();let spread=0,down=null;
+const zoom=k=>{zoomK=clamp(zoomK*k,.25,farthest());put('mapZoom',Math.min(6,zoomK).toFixed(3));$('center').hidden=zoomK<=6&&!pan;dirty=true;labelAt=0};
+const recenter=all=>{pan=null;if(all===true&&zoomK>6)zoomK=1;$('center').hidden=zoomK<=6;dirty=true;labelAt=0};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);touch.set(e.pointerId,[e.clientX,e.clientY]);spread=0;down=touch.size===1?[e.clientX,e.clientY,performance.now()]:null};
 cv.onpointermove=e=>{
   const p=touch.get(e.pointerId);if(!p||!pos)return;const q=[e.clientX,e.clientY];
   if(touch.size===1){
     if(!pan&&Math.hypot(q[0]-p[0],q[1]-p[1])<8)return;
-    const S=(view.y1-view.y0)*.70/(ahead*zoomK),h=(north?0:hdg)*R,dx=(p[0]-q[0])/S,dy=(q[1]-p[1])/S;pan||={x:0,y:0};
+    const S=scale(),h=facing()*R,dx=(p[0]-q[0])/S,dy=(q[1]-p[1])/S;pan||={x:0,y:0};
     pan.x+=dx*Math.cos(h)+dy*Math.sin(h);pan.y+=-dx*Math.sin(h)+dy*Math.cos(h);$('center').hidden=false;panAt=performance.now();dirty=true;
   }
   touch.set(e.pointerId,q);
   if(touch.size===2){const [a,b]=[...touch.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(spread&&d)zoom(spread/d);spread=d}
 };
-cv.onpointerup=cv.onpointercancel=e=>{touch.delete(e.pointerId);spread=0;panAt=performance.now()};
+cv.onpointerup=cv.onpointercancel=e=>{
+  const d=down;down=null;touch.delete(e.pointerId);spread=0;panAt=performance.now();
+  if(!d||e.type!=='pointerup'||touch.size||performance.now()-d[2]>600||Math.hypot(e.clientX-d[0],e.clientY-d[1])>9)return;
+  let b=null;for(const [x,y,l] of seen){if(l.k==='t')continue;const g=Math.max(0,Math.abs(e.clientX-x)-l.w/2),v=Math.max(0,Math.abs(e.clientY-y)-12),q=Math.hypot(g,v);if(q<15&&(!b||q<b[0]))b=[q,l]}
+  if(!b)return;const l=b[1];if(l.k==='m')guide(l.la,l.lo,l.o[0]+' mile '+l.o[1]);else open1(l);
+};
 cv.onwheel=e=>zoom(e.deltaY>0?1.15:1/1.15);
-$('in').onclick=()=>zoom(1/1.4);$('out').onclick=()=>zoom(1.4);$('center').onclick=recenter;
+$('in').onclick=()=>zoom(1/(zoomK>6?1.8:1.4));$('out').onclick=()=>zoom(zoomK>=6?1.8:1.4);$('center').onclick=()=>recenter(true);
+
+// ---- Places: crossings, bridges, exits, rest areas, chain stations, city limits ----
+let P0=null,towns=null,cells={x:new Map(),b:new Map()},extras=raw('map_marks')!=='0';
+const cell=(la,lo)=>Math.floor(la*20)*10000+Math.floor(lo*20);
+function setPlaces(d){
+  for(const k of['x','b'])for(const q of d[k]){const c=cell(q[1],q[0]);if(!cells[k].has(c))cells[k].set(c,[]);cells[k].get(c).push(q)}
+  towns=d.c.map(([n,lo,la,a,rings])=>{
+    const t={n,lo,la,a,x0:999,x1:-999,y0:99,y1:-99,r:rings.map(f=>{let X=0,Y=0;const o=[];for(let i=0;i<f.length;i+=2){X+=f[i];Y+=f[i+1];o.push(X/1e5,Y/1e5)}return o})};
+    for(const g of t.r)for(let i=0;i<g.length;i+=2){t.x0=Math.min(t.x0,g[i]);t.x1=Math.max(t.x1,g[i]);t.y0=Math.min(t.y0,g[i+1]);t.y1=Math.max(t.y1,g[i+1])}return t});
+  P0=d;scene=null;dirty=true;if(here)nearby(now);
+}
+function around(k,la,lo,mi){
+  const o=[],a=Math.ceil(mi/ky*20),b=Math.ceil(mi/E.kx(la)*20),y=Math.floor(la*20),x=Math.floor(lo*20);
+  for(let i=-a;i<=a;i++)for(let j=-b;j<=b;j++)for(const q of cells[k].get((y+i)*10000+x+j)||[])o.push(q);return o;
+}
+const apart=(q)=>Math.hypot((q[1]-here[0])*ky,(q[0]-here[1])*E.kx(here[0]));
+function townAt(la,lo){
+  for(const t of towns){
+    if(lo<t.x0||lo>t.x1||la<t.y0||la>t.y1)continue;let c=false;
+    for(const g of t.r)for(let i=0;i<g.length-2;i+=2){const ya=g[i+1],yb=g[i+3];if((ya>la)!==(yb>la)&&lo<g[i]+(la-ya)/(yb-ya)*(g[i+2]-g[i]))c=!c}
+    if(c)return t}
+  return null;
+}
+// Mile along the road being driven for a point that is on it.
+const spots=new Map();
+function along(q){
+  const key=eng.last+'|'+q[2]+q[0];if(spots.has(key))return spots.get(key);const p=eng.lines[eng.last].p,k=E.kx(q[1]);let d=.06,m=null;
+  for(let i=1;i<p.length;i++){const u=p[i-1],v=p[i],ax=(u[0]-q[0])*k,ay=(u[1]-q[1])*ky,ex=(v[0]-u[0])*k,ey=(v[1]-u[1])*ky,L=ex*ex+ey*ey;if(!L)continue;const z=clamp(-(ax*ex+ay*ey)/L,0,1),g=Math.hypot(ax+z*ex,ay+z*ey);if(g<d){d=g;m=u[2]+z*(v[2]-u[2])}}
+  if(spots.size>4000)spots.clear();spots.set(key,m);return m;
+}
+// What is coming up on this road, nearest first: [distance, kind, record]
+function coming(f){
+  const o=[];if(!f||eng.last<0||!eng.sign)return o;const l=eng.lines[eng.last],go=(m,k,q,max)=>{if(m==null)return;const g=(m-eng.m)*eng.sign;if(g>-.02&&g<max)o.push([Math.max(0,g),k,q])};
+  for(const x of around('x',here[0],here[1],2))if(x[5]===l.n&&!x[7])go(along(x),'x',x,1);
+  for(const s of P0.s)if(s[2]===l.n&&(!s[5]||s[5]===f.direction)&&s[3]>=l.p[0][2]-.5&&s[3]<=l.p[l.p.length-1][2]+.5)go(s[3],s[6],s,s[6]==='e'?5:10);
+  return o.sort((a,b)=>a[0]-b[0]);
+}
+function nearby(f){
+  const n=$('near');n.hidden=!P0||!extras||!here;if(n.hidden)return;
+  const t=townAt(here[0],here[1]),c=coming(f)[0];$('n1').textContent=t?'Inside '+t.n:'Outside city limits';$('n2').textContent='Details';
+  let a='',b='';if(c){a=c[1]==='x'?'Crossing '+c[2][2]:c[2][4];b=c[0]<.02?'Here':E.distance(c[0])}
+  else{const q=f&&around('b',here[0],here[1],.3).filter(b=>b[3]===f.road&&apart(b)<.06).sort((a,b)=>apart(a)-apart(b))[0];if(q){a='Bridge '+q[2];b='Here'}}
+  $('n3').textContent=a;$('n4').textContent=b;
+}
+const phone=p=>'('+p.slice(0,3)+')\u00a0'+p.slice(3,6)+'\u2011'+p.slice(6),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+function card(k,q,far){
+  const s=document.createElement('section'),p=(...x)=>x.forEach(x=>x&&s.append(el('p',x))),dist=far==null?'':E.distance(far)+' away';let name;
+  if(k==='x'){
+    const r=P0.rr[q[3]],ph=P0.ph[q[4]];name='Crossing '+q[2];s.append(el('h3',name));
+    p((q[7]===1?'Private crossing':q[7]===2?'Walkway crossing':'Public crossing')+(q[5]?' on '+q[5]:'')+(q[6]&&!(q[5]&&bare(q[6]).includes(bare(q[5])))&&!/^private/i.test(q[6])?(q[5]?', listed as ':' on ')+q[6]:'')+(q[8]?', next to '+q[8]:''),(r==='None'?'Railroad not listed':'Railroad: '+r),dist);
+    if(ph){const a=el('a','Call railroad emergency '+phone(ph),'b main');a.href='tel:+1'+ph;s.append(a)}else p('No emergency phone listed.');
+    p('If you can see the blue sign at the crossing, use the number on it.');
+  }else if(k==='b'){name='Bridge '+q[2];s.append(el('h3',name));p((q[3]||q[5]||'Road not listed')+(q[4]?' over '+q[4]:''),dist)}
+  else{name=q[4];s.append(el('h3',name));p(q[2]+', mile '+q[3]+(q[5]?', '+q[5].toLowerCase():''),dist)}
+  const g=el('button','Directions','b');g.onclick=()=>guide(q[1],q[0],name);s.append(g);return s;
+}
+const bare=t=>t.toUpperCase().replace(/COUNTY ROAD|CO RD|ROAD/g,'CR').replace(/[^A-Z0-9]/g,'');
+const info=(t,cards,src)=>{$('it').textContent=t;$('list').replaceChildren(...cards);$('isrc').textContent=src||'';$('info').hidden=false;$('info').scrollTop=0;$('ui').inert=true;$('iclose').focus({preventScroll:true})};
+$('iclose').onclick=()=>{$('info').hidden=true;$('ui').inert=false};
+function open1(l){info(l.k==='x'?'Railroad crossing':l.k==='b'?'Bridge':l.k==='e'?'Exit':l.k==='r'?'Rest area':'Chain station',[card(l.k,l.o,here?apart(l.o):null)])}
+$('near').onclick=()=>{
+  if(!here||!P0)return;const t=townAt(here[0],here[1]),f=now,o=[],by=(k,mi,n)=>around(k,here[0],here[1],mi).map(q=>[apart(q),q]).filter(q=>q[0]<mi).sort((a,b)=>a[0]-b[0]).slice(0,n);
+  const a=document.createElement('section');a.append(el('h3',t?'Inside '+t.n+' city limits':'Outside city limits'),el('p',(f?f.road+(f.milepost!=null?', mile '+(Math.floor(f.milepost*100)/100).toFixed(2):'')+', '+f.county+' County':'Not on a listed road')));o.push(a);
+  for(const [d,q] of by('x',3,3))o.push(card('x',q,d));for(const [d,q] of by('b',2,3))o.push(card('b',q,d));
+  const got=new Set();for(const [d,k,q] of coming(f))if(k!=='x'&&!got.has(k)){got.add(k);o.push(card(k,q,d))}
+  info('Around you',o,'Closest crossings and bridges in a straight line, then what is next on this road.');
+};
+// Directions in the map app. A web page cannot read which map app a phone uses by default, so it is a choice in the menu.
+const APPLE=/iPhone|iPad|Macintosh/.test(navigator.userAgent),NAV=APPLE?['Apple Maps','Google Maps','Waze']:/Android/.test(navigator.userAgent)?['phone default','Google Maps','Waze']:['Google Maps','Apple Maps','Waze'];let nav=NAV.includes(raw('map_nav'))?raw('map_nav'):NAV[0];
+function guide(la,lo,name){
+  const c=la.toFixed(6)+','+lo.toFixed(6),u=nav==='Waze'?'https://waze.com/ul?navigate=yes&ll='+c:nav==='Apple Maps'?(APPLE?'maps://?dirflg=d&daddr=':'https://maps.apple.com/?dirflg=d&daddr=')+c:nav==='phone default'?'geo:'+c+'?q='+c+'('+encodeURIComponent(name)+')':'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+c;
+  const a=document.createElement('a');a.href=u;if(/^https/.test(u)){a.target='_blank';a.rel='noopener'}document.body.append(a);a.click();a.remove();
+}
 
 // ---- Menu ----
 const MODES=['auto','day','night'];let mode=MODES.find(m=>m===raw('map_mode'))||'auto',sun=0,noSpeed=raw('map_noSpeed')==='1';
@@ -326,7 +454,9 @@ function sunUp(la,lo,t){
   return Math.sin(la*r)*Math.sin(dec)+Math.cos(la*r)*Math.cos(dec)*Math.cos(h)>-.0145;
 }
 function sky(la=38,lo=-103){if(Date.now()-sun<3e4)return;sun=Date.now();const m=mode==='auto'?(sunUp(la,lo,sun)?'day':'night'):mode;if(document.documentElement.dataset.mode!==m){document.documentElement.dataset.mode=m;colors()}$('mode').textContent='Screen: '+mode}
-const names=()=>{$('hs').textContent=noSpeed?'Show my speed':'Hide my speed';$('spd').hidden=noSpeed;$('north').textContent=north?'Map: north is up':'Map: turns with you'};
+const names=()=>{$('hs').textContent=noSpeed?'Show my speed':'Hide my speed';$('spd').hidden=noSpeed;$('north').textContent=north?'Map: north is up':'Map: turns with you';$('marks').textContent=extras?'Hide crossings, bridges, exits and city limits':'Show crossings, bridges, exits and city limits';$('nav').textContent='Directions open in: '+nav};
+$('marks').onclick=()=>{extras=!extras;put('map_marks',extras?'1':'0');names();nearby(now);scene=null;labelAt=0;dirty=true};
+$('nav').onclick=()=>{nav=NAV[(NAV.indexOf(nav)+1)%3];put('map_nav',nav);names()};
 sky();colors();names();
 $('mode').onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%3];put('map_mode',mode);sun=0;sky(...(here||[]))};
 $('hs').onclick=()=>{noSpeed=!noSpeed;put('map_noSpeed',noSpeed?'1':'0');names()};
@@ -351,7 +481,7 @@ async function area(la,lo){
 }
 
 // ---- Position ----
-const reset=()=>{eng.last=-1;eng.sign=0;eng.held=eng.limit=eng.nearAt=eng.head=null;eng.word='';here=pos=now=null;pan=null;$('center').hidden=true;mph=0};
+const reset=()=>{eng.last=-1;eng.sign=0;eng.held=eng.limit=eng.nearAt=eng.head=null;eng.word='';here=pos=now=null;pan=null;$('center').hidden=zoomK<=6;$('near').hidden=true;mph=0};
 function fix(la,lo,course,v){here=[la,lo];mph=v;fixAt=performance.now();area(la,lo);show(eng.locate(la,lo,course,v));sky(la,lo)}
 const say=(t='')=>{if($('msg').textContent!==t)$('msg').textContent=t;$('msg').hidden=!t};
 // Same as the original page: work speed out from distance when the phone leaves it out, ignoring GPS drift.
@@ -416,7 +546,7 @@ const go=()=>{if(!eng||!$('gate').hidden)return;if(want0&&DEMOS[want0])pick(+wan
 if(Date.now()-(+raw('map_running')||0)>6e5){$('gate').hidden=false;$('ui').inert=true;$('agree').focus({preventScroll:true})}
 $('agree').onclick=()=>{$('gate').hidden=true;$('ui').inert=false;go()};
 size();requestAnimationFrame(loop);document.fonts?.ready.then(()=>{labelAt=0;dirty=true});
-fetch('data/index.json?v=4').then(r=>r.json()).then(async d=>{idx=d;eng=new RoadEngine(await grab('highways.json'));grab('rail.json').then(d=>{eng.rails=d.rails;eng.divided=d.divided||[];shared()}).catch(()=>{});go()}).catch(()=>{$('road').textContent='Road data did not load';say('Reload the page to try again.')});
-if(/^(localhost|127\.)/.test(location.hostname))window.T={get eng(){return eng},get scene(){return scene},fix,reset,get s(){return{pos,hdg,ahead,front,back,rails,labels,here,now}},paint:()=>{labelAt=0;paint(performance.now())}};
+fetch('data/index.json?v=5').then(r=>r.json()).then(async d=>{idx=d;eng=new RoadEngine(await grab('highways.json'));grab('rail.json').then(d=>{eng.rails=d.rails;eng.divided=d.divided||[];shared()}).catch(()=>{});grab('places.json').then(setPlaces).catch(()=>{});go()}).catch(()=>{$('road').textContent='Road data did not load';say('Reload the page to try again.')});
+if(/^(localhost|127\.)/.test(location.hostname))window.T={get eng(){return eng},get scene(){return scene},fix,reset,setZoom:k=>{zoomK=k;labelAt=0;dirty=true},get seen(){return seen},S:()=>scale(),coming,townAt,get s(){return{pos,hdg,ahead,front,back,rails,labels,here,now}},paint:()=>{labelAt=0;paint(performance.now())}};
 }
 </script></body></html>
